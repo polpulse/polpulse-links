@@ -59,9 +59,9 @@
   .nav{display:flex;gap:28px;align-items:center;font-size:15px}
   .nav>a:not(.support-link){color:var(--muted)}
   .nav>a:not(.support-link):hover{color:var(--text)}
-  .support-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 18px;border-radius:999px;background:#fff;color:var(--navy);font-size:15px;font-weight:500;transition:background .15s}
+  .support-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 18px;border-radius:999px;background:#ffda55;color:#101a30;font-size:15px;font-weight:700;white-space:nowrap;transition:background .15s}
   .support-link svg{width:18px;height:18px}
-  .support-link:hover{background:#e6ecf8}
+  .support-link:hover{background:#ffe78c}
 
   /* Hero */
   .hero{position:relative;isolation:isolate;min-height:560px;display:flex;align-items:center;overflow:hidden}
@@ -96,7 +96,7 @@
   .stat-value.red{color:var(--red-hi)}
   .stat-label{font-size:15px;line-height:1.4;color:var(--muted);max-width:150px}
 
-  .videos{padding:36px 0;border-bottom:1px solid var(--line)}
+  .videos{padding:36px 0}
   .videos header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
   .videos header a{color:var(--muted);white-space:nowrap}
   .videos header a:hover{color:white}
@@ -164,9 +164,13 @@
   .copy-status{display:block;font-size:15px;color:var(--red-hi);min-height:22px}
 
   /* Support */
-  .support-banner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 32px;border-radius:16px;background:linear-gradient(110deg,var(--navy),#0a1f55);border:1px solid #1d4aa0}
-  .support-banner h2{font-size:24px;margin-bottom:4px}
-  .support-banner p{font-size:16px;color:#d0dbf2}
+  .support-banner{margin-bottom:32px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 32px;border-radius:16px;background:linear-gradient(110deg,var(--navy),#0a1f55);border:1px solid #1d4aa0}
+  .support-banner h2{font-size:28px;margin-bottom:12px}
+  .support-banner p+p{margin-top:12px}
+  .support-banner strong{color:var(--text)}
+  .support-action{flex:none;display:grid;justify-items:center;gap:10px;text-align:center}
+  .support-action small{max-width:26ch;color:#d0dbf2;font-size:14px;text-wrap:balance}
+  .support-banner p{max-width:70ch;line-height:1.55;font-size:16px;color:#d0dbf2}
   .support-banner .support-link{flex-shrink:0;min-height:52px;padding:12px 24px;font-size:16px}
 
   /* Footer */
@@ -235,11 +239,17 @@
     .support-banner .support-link{width:100%}
     .footer{flex-direction:column;gap:10px}
   }
+  @media(max-width:420px){
+    .brand-note{display:none}
+    .brand{gap:7px}
+    .nav .support-link{padding-inline:11px;gap:6px}
+  }
   @media(max-width:360px){
+    .brand img{width:32px;height:32px}
+    .wordmark{font-size:20px}
     .community{grid-template-columns:1fr;gap:12px}
     .community-stat:last-child{border:0;padding:0}
-    .brand-note{display:none}
-    .nav .support-link svg{display:none}
+    .nav .support-link{font-size:13px;padding-inline:9px}
     .link-card,.facebook{padding:14px 12px;gap:12px}
     .chip{width:42px;height:42px}
     .stat-value{font-size:30px}
@@ -256,7 +266,7 @@
 <div class="wrap">
   <header class="header">
     <a class="brand" href="#top" aria-label="PolPulse home"><img src="assets/polpulse.webp" width="48" height="48" alt=""><span class="wordmark">PolPulse<span class="brand-note">Independent UK politics</span></span></a>
-    <nav class="nav" aria-label="Main navigation"><a href="#channels">Channels</a><a href="#about">About</a><a href="#contact">Contact</a><a class="support-link" data-event="click-buymeacoffee-header" href="https://buymeacoffee.com/polpulse" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8ZM17 9h2a3 3 0 0 1 0 6h-2M3 22h16M8 2v3m5-3v3"/></svg><span>Support</span><span class="sr-only"> PolPulse on Buy Me a Coffee (opens in a new tab)</span></a></nav>
+    <nav class="nav" aria-label="Main navigation"><a href="#channels">Channels</a><a href="#about">About</a><a href="#contact">Contact</a><a class="support-link" data-event="click-buymeacoffee-header" href="https://buymeacoffee.com/polpulse" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8ZM17 9h2a3 3 0 0 1 0 6h-2M3 22h16M8 2v3m5-3v3"/></svg><span>Buy me a coffee</span><span class="sr-only"> (opens in a new tab)</span></a></nav>
   </header>
   <main>
     <section class="hero" aria-labelledby="hero-title">
@@ -280,6 +290,19 @@
         <!-- videos:end -->
       </div>
     </section>
+
+    <aside class="support-banner" aria-labelledby="support-title">
+      <div>
+        <h2 id="support-title">Help me keep digging.</h2>
+        <p>Behind every PolPulse video is one person trawling through parliamentary records, checking what politicians say against what they actually do, and turning it into something everyone can understand.</p>
+        <p><strong>No sponsors. No political funding. No team behind me.</strong></p>
+        <p>If you value what I do, buying me a coffee helps me keep doing it.</p>
+      </div>
+      <div class="support-action">
+        <a class="support-link" data-event="click-buymeacoffee" href="https://buymeacoffee.com/polpulse" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8ZM17 9h2a3 3 0 0 1 0 6h-2M3 22h16M8 2v3m5-3v3"/></svg><span>Buy me a coffee</span><span class="sr-only"> (opens in a new tab)</span></a>
+        <small>Every contribution is genuinely appreciated.</small>
+      </div>
+    </aside>
 
     <section class="community" aria-label="PolPulse community">
       <div class="community-intro"><p class="community-title">One independent voice. A growing community.</p><p class="community-meta" id="audience-updated">Find PolPulse on five official channels.</p></div>
@@ -333,11 +356,6 @@
         <span class="copy-status" id="copy-status" role="status"></span>
       </section>
     </div>
-
-    <aside class="support-banner" aria-labelledby="support-title">
-      <div><h2 id="support-title">Keep PolPulse independent.</h2><p>No sponsors and no party funding. If this is your kind of politics, a coffee keeps it going.</p></div>
-      <a class="support-link" data-event="click-buymeacoffee" href="https://buymeacoffee.com/polpulse" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8ZM17 9h2a3 3 0 0 1 0 6h-2M3 22h16M8 2v3m5-3v3"/></svg><span>Buy me a coffee</span><span class="sr-only"> (opens in a new tab)</span></a>
-    </aside>
   </main>
   <footer class="footer">
     <div><a class="footer-brand" href="#top">PolPulse<span>.</span></a><p class="footer-note">© <span id="year">2026</span> PolPulse. The channels listed above are the only official PolPulse accounts. This site sets no cookies; visits are counted anonymously.</p></div>
