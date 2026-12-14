@@ -1,0 +1,36 @@
+name: Refresh YouTube videos
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/videos.yml', 'refresh.py']
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+permissions:
+  contents: write
+  pages: write
+concurrency: youtube-refresh
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - run: |
+          pipx install yt-dlp
+          python3 refresh.py
+      - name: Publish changes to branch-based GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add index.html 'assets/youtube-*.jpg'
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh latest YouTube videos"
+          gh auth setup-git
+          git push origin HEAD:main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

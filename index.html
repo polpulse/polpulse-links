@@ -96,6 +96,25 @@
   .stat-value.red{color:var(--red-hi)}
   .stat-label{font-size:15px;line-height:1.4;color:var(--muted);max-width:150px}
 
+  .videos{padding:36px 0;border-bottom:1px solid var(--line)}
+  .videos header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+  .videos header a{color:var(--muted);white-space:nowrap}
+  .videos header a:hover{color:white}
+  .video-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .video-grid a{display:flex;align-items:center;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:18px;line-height:1.35;font-weight:600}
+  .video-grid a:hover{background:var(--panel-2);border-color:var(--red-hi)}
+  .thumb{position:relative;flex:0 0 44%}
+  .thumb img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+  .thumb small{position:absolute;bottom:5px;right:5px;background:#000d;color:white;font-size:12px;padding:2px 5px;border-radius:4px}
+  @media(max-width:980px){.video-grid{grid-template-columns:1fr}.thumb{max-width:220px}}
+  @media(max-width:600px){
+    .videos{padding:24px 0}
+    .videos header h2{font-size:21px}
+    .videos header a{font-size:14px}
+    .video-grid{gap:10px}
+    .video-grid a{font-size:15px;gap:10px;padding:8px}
+  }
+
   /* Channels */
   .channels{padding:56px 0 52px}
   .section-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:24px}
@@ -217,6 +236,8 @@
     .footer{flex-direction:column;gap:10px}
   }
   @media(max-width:360px){
+    .community{grid-template-columns:1fr;gap:12px}
+    .community-stat:last-child{border:0;padding:0}
     .brand-note{display:none}
     .nav .support-link svg{display:none}
     .link-card,.facebook{padding:14px 12px;gap:12px}
@@ -248,6 +269,16 @@
         <div class="hero-actions"><a class="primary" href="#channels">Follow PolPulse</a><a class="text-link" href="#about">Who runs PolPulse?</a></div>
       </div>
       <span class="hero-caption" aria-hidden="true">Westminster, London</span>
+    </section>
+
+    <section class="videos" id="videos" aria-labelledby="videos-title">
+      <header><h2 id="videos-title">Latest on YouTube</h2><a href="https://www.youtube.com/@PolPulseUK/videos">View all ↗</a></header>
+      <div class="video-grid">
+        <!-- videos:start -->
+        <a href="https://www.youtube.com/watch?v=B4BIAOlxuLA" data-event="video-B4BIAOlxuLA"><span class="thumb"><img src="assets/youtube-B4BIAOlxuLA.jpg" alt=""><small>8:22</small></span><span>Prison Staff Suspended on Full Pay for Years: What Parliament Was Told</span></a>
+        <a href="https://www.youtube.com/watch?v=D326C1KjKBU" data-event="video-D326C1KjKBU"><span class="thumb"><img src="assets/youtube-D326C1KjKBU.jpg" alt=""><small>9:55</small></span><span>Burnham&#x27;s Man City Dossier Took 61 Days. Here&#x27;s What&#x27;s In It</span></a>
+        <!-- videos:end -->
+      </div>
     </section>
 
     <section class="community" aria-label="PolPulse community">
