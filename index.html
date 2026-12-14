@@ -211,10 +211,11 @@
     .hero-actions .primary{padding:0;border-radius:0;background:transparent;color:var(--text)}
     .hero-actions a:hover{color:var(--red-hi)}
     .hero-caption{bottom:6px;font-size:12px}
-    .community{grid-template-columns:1fr 1fr;gap:18px;padding:22px 0}
+    .community{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 0;padding:22px 0;overflow-wrap:anywhere}
     .community-intro{grid-column:1/-1}
-    .community-stat{border-left:0;padding-left:0;gap:10px}
-    .community-stat:last-child{border-left:1px solid var(--line);padding-left:18px}
+    .community-title,.community-meta,.stat-label{text-wrap:balance}
+    .community-stat{align-self:stretch;flex-direction:column;text-align:center;border-left:0;padding:0 8px;gap:8px}
+    .community-stat:last-child{border-left:1px solid var(--line)}
     .stat-value{font-size:34px}.stat-label{font-size:14px}
     .channels{padding:40px 0}
     .section-top{display:block}
@@ -250,8 +251,6 @@
   @media(max-width:360px){
     .brand img{width:32px;height:32px}
     .wordmark{font-size:20px}
-    .community{grid-template-columns:1fr;gap:12px}
-    .community-stat:last-child{border:0;padding:0}
     .nav .support-link{font-size:13px;padding-inline:9px}
     .link-card,.facebook{padding:14px 12px;gap:12px}
     .chip{width:42px;height:42px}
