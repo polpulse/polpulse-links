@@ -5,7 +5,7 @@ on:
     paths: ['.github/workflows/videos.yml', 'refresh.py']
   workflow_dispatch:
   schedule:
-    - cron: '7,22,37,52 * * * *'
+    - cron: '22 * * * *'
 permissions:
   contents: write
   pages: write
